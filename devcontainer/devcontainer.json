@@ -1,0 +1,90 @@
+{
+  "name": "Full-Stack Dev Environment",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "devcontainer",
+  "workspaceFolder": "/workspace",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Java Extensions
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-spring-initializr",
+        "vscjava.vscode-spring-boot-dashboard",
+        "redhat.java",
+        "vscjava.vscode-gradle",
+
+        // JavaScript/Node.js Extensions
+        "ms-vscode.vscode-typescript-next",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.vscode-json",
+        "ms-vscode.vscode-eslint",
+
+        // General Development Tools
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-json",
+        "ms-vsliveshare.vsliveshare",
+        "ms-vscode.hexeditor",
+        "redhat.vscode-yaml",
+        "ms-vscode.vscode-json5",
+
+        // Git & Version Control
+        "eamodio.gitlens",
+        "donjayamanne.githistory",
+
+        // Database Tools
+        "ms-mssql.mssql",
+        "cweijan.vscode-mysql-client2",
+
+        // Docker
+        "ms-azuretools.vscode-docker",
+
+        // REST Client
+        "humao.rest-client"
+      ],
+
+      "settings": {
+        "java.home": "/usr/lib/jvm/java-21-openjdk-amd64",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-21",
+            "path": "/usr/lib/jvm/java-21-openjdk-amd64"
+          }
+        ],
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "java.format.enabled": true,
+        "java.saveActions.organizeImports": true,
+        "[java]": {
+          "editor.defaultFormatter": "redhat.java"
+        },
+        "prettier.configPath": ".prettierrc",
+        "eslint.workingDirectories": ["frontend"],
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit",
+          "source.fixAll.eslint": "explicit"
+        }
+      }
+    }
+  },
+
+  "forwardPorts": [3000, 8080, 5432],
+  "portsAttributes": {
+    "3000": {
+      "label": "Frontend",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "Backend API",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
+  },
+
+  "postCreateCommand": "echo '🚀 DevContainer ready! Run setup manually if needed.'",
+
+  "remoteUser": "vscode"
+}
